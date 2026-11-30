@@ -45,7 +45,7 @@ thresholds are applied automatically on first start. Run the tests with `pytest 
 
 ## Demo (10–15 min)
 
-A captioned recording of the whole scenario is produced by `python scripts/record_demo.py ...`
+Timed run sheet with fallbacks: [docs/demo-checklist.md](docs/demo-checklist.md). A captioned recording of the whole scenario is produced by `python scripts/record_demo.py ...`
 (83-second captioned walkthrough: [docs/demo/phishlens_demo.mp4](docs/demo/phishlens_demo.mp4)). For the 10–15 minute live demo:
 
 1. **analyst** → Analyze `fixtures/tests/benign_bank_portal.html`, URL `https://www.hbl.com/ib/login` → *benign*, no rule fired.
@@ -96,6 +96,21 @@ docs/       report, architecture + DFD, threat model, test plan, user guide, dat
 
 More: [architecture](docs/architecture.md) · [threat model](docs/threat-model.md) · [user & admin guide](docs/user-guide.md) ·
 [dataset](docs/dataset.md) · [limitations & ethics](docs/limitations-ethics.md)
+
+## Team contributions
+
+Taken from the git history (`git shortlog -sn --no-merges`) and the
+[pull requests](https://github.com/Anasnaveed69/phishlens/pulls?q=is%3Apr). Work is tracked in
+[issues](https://github.com/Anasnaveed69/phishlens/issues?q=is%3Aissue) and merged through PRs once CI passes.
+
+| Member | What the history shows |
+|---|---|
+| Anas Naveed (23L-0764) | Repository setup; repository layer and audit chain; Argon2id, sessions, CSRF, RBAC, rate limits; security engine (features, 26 rules, random forest with exact explanations); API and frontend; PhreshPhish evaluation and fresh holdout; CI; final report; fixes from the QA audit; forced password change (#2), pagination (#3), sliding sessions (#4), QA screenshots (#5) |
+| Mohib Ali (23L-0763) | Independent QA audit: functional, security and UI/UX reports, bug report, QA end-to-end test suite, final verification (`reports/qa/`) |
+| Abbas Haider (23L-0525) | Code documentation pass: docstrings and comments across the engine, services, sessions, passwords, rate limiter and RBAC; module headers and formatting |
+| Abdul Hadi (23L-0923) | No commits under his account yet |
+
+Demo and viva run sheet: [docs/demo-checklist.md](docs/demo-checklist.md).
 
 ## Roles
 
