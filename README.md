@@ -60,7 +60,7 @@ Timed run sheet with fallbacks: [docs/demo-checklist.md](docs/demo-checklist.md)
 
 ## Quality
 
-Full QA audit: [docs/qa-report.md](docs/qa-report.md) — 15 findings fixed, 222 tests, 92.6% coverage,
+Full QA audit: [docs/qa-report.md](docs/qa-report.md) — 15 findings fixed, 248 tests, 93.3% coverage,
 WCAG 2 AA checks on every screen, 20-user load test. CI runs lint, security scan, dependency audit,
 tests on Python 3.11–3.13 (coverage ≥ 90%) and the browser suite on every push.
 

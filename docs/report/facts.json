@@ -1,12 +1,12 @@
 {
   "repo_url": "https://github.com/Anasnaveed69/phishlens",
-  "report_date": "26 November 2026",
+  "report_date": "30 November 2026",
   "n_features": 53,
   "n_features_total": 58,
   "n_rules": 26,
-  "tests_passed": 222,
-  "tests_total": 222,
-  "ci_pythons": "3.11 and 3.12",
+  "tests_passed": 248,
+  "tests_total": 248,
+  "ci_pythons": "3.11, 3.12 and 3.13",
   "threats": [
     [
       "T1",
@@ -16,7 +16,7 @@
     [
       "T2",
       "Session hijacking (S) \u2014 cookies",
-      "Random 256-bit token, HttpOnly + SameSite=Strict cookie, only sha256 stored in DB, 30-min expiry, sessions killed on logout/role change"
+      "Random 256-bit token, HttpOnly + SameSite=Strict cookie, only sha256 stored in DB, 30-min sliding idle timeout with an 8-hour absolute cap (no \"remember me\"), sessions killed on logout/role change"
     ],
     [
       "T3",
@@ -94,6 +94,11 @@
       "Admin purge + PHISHLENS_RETENTION_DAYS auto-purge of raw HTML; results keep only truncated evidence; purge is confirmed and audited"
     ],
     [
+      "T20",
+      "Shared / admin-chosen password stays in use (S) \u2014 user accounts",
+      "Accounts created by an admin or the demo script are flagged; every permission-checked route answers 403 PASSWORD_CHANGE_REQUIRED until the user sets their own password"
+    ],
+    [
       "T18",
       "Unconfirmed privilege change / model swap (E/T) \u2014 admin API",
       "Server-side confirm required for role/disable changes, config changes, model reload and purge; sessions of a changed user are revoked"
@@ -104,7 +109,7 @@
       "Unhandled errors return a generic 500 with a reference id and are written to the audit log as system.error"
     ]
   ],
-  "n_threats": 19,
+  "n_threats": 20,
   "fixture_pages": 7,
   "fixture_results": [
     {
