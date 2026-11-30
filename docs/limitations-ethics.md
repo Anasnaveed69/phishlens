@@ -8,6 +8,11 @@
 * **Dataset shortcut.** In the data, benign pages are big full websites and phishing pages are small, so models
   learn "small page = phishing". We serve a model without pure page-size features (equal cross-validated F1),
   but minimal legitimate pages (e.g. a bare intranet login) can still be scored *suspicious*; analysts see why.
+* **Leave out the URL and the model leans phishing.** Every training page came with its URL, so the URL
+  features are part of what the model learned. Without one, the bundled benign fixtures score 0.56–0.68
+  (phishing); with their real URLs `benign_article` and `benign_bank_portal` score 0.25–0.30 (benign). Give the
+  source URL whenever it is known. The two hand-made edge fixtures (a security blog quoting a brand, and
+  malformed legacy HTML) remain false positives even with their URLs.
 * **Static analysis only.** Pages are never executed, so content built entirely by JavaScript at runtime,
   or pages that differ per visitor, can be missed. This is a deliberate safety trade-off.
 * **Visual-risk features are markup-based** (external logo/favicon, brand in title, hidden elements), not

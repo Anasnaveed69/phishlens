@@ -69,6 +69,12 @@ pip install -r requirements-dev.txt && python -m playwright install chromium
 ruff check . && pytest -q          # everything, incl. browser end-to-end tests
 ```
 
+Independent QA pass (functional, security, UI/UX) with screenshots:
+[summary](reports/qa/QA_SUMMARY.md) · [functional](reports/qa/FUNCTIONAL_TEST_REPORT.md) ·
+[security audit](reports/qa/SECURITY_AUDIT.md) · [UI/UX audit](reports/qa/UI_UX_AUDIT.md) ·
+[bugs found](reports/qa/BUG_REPORT.md) · [final verification](reports/qa/FINAL_VERIFICATION.md).
+Regenerate the screenshots with `python scripts/qa_screenshots.py`.
+
 ## Reproduce the evaluation
 
 ```bash

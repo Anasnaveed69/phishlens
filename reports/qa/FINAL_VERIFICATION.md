@@ -128,20 +128,22 @@ Breakdown across modules:
 - **Tool Used**: Real browser testing was conducted using the **Antigravity Built-in Browser Subagent** operating a live Playwright-powered Chromium webview session against `http://127.0.0.1:8000`.
 - **Verified Evidence**:
   - Live origin visited: `http://127.0.0.1:8000` (verified by `BROWSER_HOST_FACTS`).
-  - **30 actual screenshots** generated directly during the run are stored in `reports/qa/SCREENSHOTS/`, ranging in size from 23 KB to 90 KB.
+  - The screenshots in `reports/qa/SCREENSHOTS/` were **regenerated on 30 Nov 2026** from the current UI with
+    `python scripts/qa_screenshots.py` (own server, throwaway database, real source URLs from
+    `fixtures/tests/labels.csv`). The first set had 14 byte-identical duplicates and showed a rendering bug that
+    has since been fixed, so it was replaced rather than trimmed.
   - Screenshots cover:
-    - Step 2: Sign-in view (`step_2.png`, `step_2_shot_1.png`)
-    - Step 8: Dashboard after analyst login (`step_8.png`, `step_8_shot_1.png`)
-    - Step 11: File upload and analysis submission (`step_11.png`, `step_11_shot_1.png`)
-    - Step 13: Analysis explainability result card with risk score 72% (`step_13.png`, `step_13_shot_1.png`)
-    - Step 15: History table with search & filter (`step_15.png`, `step_15_shot_1.png`)
-    - Step 17: Dataset import view (`step_17.png`, `step_17_shot_1.png`)
-    - Step 19: Sign out (`step_19.png`, `step_19_shot_1.png`)
-    - Step 23: Admin Config tab (`step_23.png`, `step_23_shot_1.png`)
-    - Step 25: Admin Users & Model tabs (`step_25.png`, `step_25_shot_1.png` to `_4.png`)
-    - Step 27: Admin Audit Log with hash chain verification button (`step_27.png`, `step_27_shot_1.png`)
-    - Step 30: Viewer sign in (`step_30.png`, `step_30_shot_1.png`, `_2.png`)
-    - Step 32: Viewer restricted history view and 403 authorization boundary (`step_32.png`, `step_32_shot_1.png`, `_2.png`)
+    - Step 2: Sign-in view (`step_2.png`; step 19, signing out, returns to this same view)
+    - Step 8: Dashboard after analyst login (`step_8.png`)
+    - Step 11: Upload form filled in (`step_11.png`)
+    - Step 13: Explanation panel for the brand-clone page (`step_13.png`)
+    - Step 15: History with two phishing and two benign pages (`step_15.png`)
+    - Step 17: Dataset import view (`step_17.png`)
+    - Step 23: Admin Config tab (`step_23.png`)
+    - Step 25: Admin Users and Model tabs (`step_25.png`, `step_25_model.png`)
+    - Step 27: Admin Audit log after "Verify hash chain" (`step_27.png`)
+    - Step 30: Viewer signed in (`step_30.png`)
+    - Step 32: Viewer's restricted history and the blocked admin page (`step_32.png`, `step_32_forbidden.png`)
 
 ---
 
