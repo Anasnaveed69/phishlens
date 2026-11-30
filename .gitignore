@@ -24,3 +24,8 @@ reports/_scratch/
 dist/
 docs/report/headings.json
 secrets/
+
+# test artefacts
+.coverage
+htmlcov/
+test-results.xml

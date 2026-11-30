@@ -5,10 +5,9 @@ from __future__ import annotations
 
 import io
 import zipfile
-import pytest
 from fastapi.testclient import TestClient
 
-from .conftest import FIXTURES, PASSWORDS, login
+from .conftest import FIXTURES, login
 
 # --- TEST 1: Authentication & Sessions ---
 def test_qa_authentication_flows(client: TestClient):
@@ -55,7 +54,7 @@ def test_qa_dashboard_stats(client: TestClient):
 # --- TEST 3: Dataset Import & Validations ---
 def test_qa_dataset_import_workflow(client: TestClient):
     headers = login(client, "analyst")
-    
+
     # 1. Non-zip upload should fail
     r = client.post("/api/samples/import", headers=headers,
                     files={"file": ("dataset.txt", b"invalid content", "text/plain")})
@@ -177,7 +176,7 @@ def test_qa_history_search_and_filter(client: TestClient):
     data = r.json()
     assert "items" in data
     assert "counts" in data
-    
+
     # Filter by decision
     r_phish = client.get("/api/analyses?decision=phishing")
     assert r_phish.status_code == 200
@@ -245,7 +244,7 @@ def test_qa_admin_capabilities(client: TestClient):
     assert any(u["username"] == "admin" for u in users)
 
     # 3. Model Reload
-    r = client.post("/api/admin/model/reload", headers=headers)
+    r = client.post("/api/admin/model/reload", headers=headers, json={"confirm": True})  # high-impact: must be confirmed
     assert r.status_code == 200
     assert r.json()["status"] == "loaded"
 

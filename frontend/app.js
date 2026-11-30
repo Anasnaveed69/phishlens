@@ -546,8 +546,6 @@ async function adminAudit(body) {
 
 async function adminModel(body) {
   const m = await api("/api/admin/model");
-async function adminModel(body) {
-  const m = await api("/api/admin/model");
   const kvEntries = Object.entries(m).filter(([k]) => k !== "test_metrics").flatMap(([k, v]) => [h("dt", {}, k), h("dd", { class: "mono" }, String(v))]);
   const elements = [h("dl", { class: "kv" }, ...kvEntries)];
   if (m.test_metrics) {
