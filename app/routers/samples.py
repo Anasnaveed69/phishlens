@@ -124,7 +124,7 @@ def list_samples(limit: int = 50, offset: int = 0, label: str | None = None,
         clause = " WHERE label IS NULL"
     with read_conn() as conn:
         # clause is one of three fixed fragments; values are always bound
-        list_sql = "SELECT * FROM samples" + clause + " ORDER BY created_at DESC LIMIT ? OFFSET ?"  # noqa: S608
+        list_sql = "SELECT * FROM samples" + clause + " ORDER BY created_at DESC LIMIT ? OFFSET ?"  # noqa: S608  # nosec B608
         count_sql = "SELECT COUNT(*) FROM samples" + clause  # noqa: S608  # nosec B608
         rows = conn.execute(list_sql, params + [limit, offset]).fetchall()
         total = conn.execute(count_sql, params).fetchone()[0]
