@@ -3,6 +3,7 @@
 ## Everyone
 * **Dashboard** (start page) — system status (model, config version), decisions, severity, most frequent
   indicators, recent phishing detections, latency and analyst feedback.
+* **History paging** — History shows 50 runs at a time with the full count ("1–50 of 230"); use **Older / Newer** to move through them.
 * **Account** (click your name, top right) — change your password; your other sessions are signed out.
 * **First sign-in** — accounts created by an administrator or by `create_user.py --demo` start with a one-time
   password. You are taken to Account and must choose your own password before anything else works.

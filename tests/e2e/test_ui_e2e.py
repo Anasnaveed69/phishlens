@@ -404,3 +404,26 @@ def test_first_login_forces_password_change(page):
     page.fill("#rp", "Firsttimer-own-pass-2")
     page.click("button:has-text('Change password')")
     page.wait_for_selector(".stats")                  # released to the dashboard
+
+
+def test_history_pagination(page):
+    """Issue #3: History pages through more than 50 analyses with Newer/Older."""
+    login(page, "analyst")
+    page.evaluate("""async () => {
+      const csrf = (await (await fetch('/api/auth/me')).json()).csrf_token;
+      for (let i = 0; i < 55; i++) {
+        const fd = new FormData();
+        fd.append('file', new Blob([`<html><title>pg-${Date.now()}-${i}</title><body>hi</body></html>`], {type: 'text/html'}), `p${i}.html`);
+        fd.append('analyze', 'true');
+        await fetch('/api/samples', {method: 'POST', body: fd, headers: {'X-CSRF-Token': csrf}});
+      }
+    }""")
+    page.goto(page.base + "/#/history")
+    total = page.evaluate("async () => (await (await fetch('/api/analyses?limit=1')).json()).total")
+    assert total >= 55
+    page.wait_for_selector(f".pager:has-text('1–50 of {total}')")
+    page.click("button:has-text('Older')")
+    page.wait_for_selector(f".pager:has-text('51–{min(100, total)} of {total}')")
+    assert page.locator("tbody tr").count() == min(50, total - 50)
+    page.click("button:has-text('Newer')")
+    page.wait_for_selector(f".pager:has-text('1–50 of {total}')")

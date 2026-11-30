@@ -59,9 +59,12 @@ def list_analyses(decision: str | None = None, q: str | None = None, sample_id: 
         where.append("(s.filename LIKE ? ESCAPE '\\' OR s.source_url LIKE ? ESCAPE '\\')")
         like = "%" + q[:100].replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
         params += [like, like]
-    sql = _SELECT + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY a.created_at DESC, a.rowid DESC LIMIT ? OFFSET ?"
+    clause = " WHERE " + " AND ".join(where) if where else ""
+    sql = _SELECT + clause + " ORDER BY a.created_at DESC, a.rowid DESC LIMIT ? OFFSET ?"  # noqa: S608 (fixed fragments, values bound)
     with read_conn() as conn:
         rows = conn.execute(sql, params + [limit, offset]).fetchall()
+        count_sql = "SELECT COUNT(*) FROM analyses a JOIN samples s ON s.id = a.sample_id" + clause  # noqa: S608  # nosec B608
+        total = conn.execute(count_sql, params).fetchone()[0]
         counts = {r["decision"]: r["n"] for r in conn.execute("SELECT decision, COUNT(*) AS n FROM analyses GROUP BY decision")}
     items = []
     for row in rows:
@@ -69,7 +72,7 @@ def list_analyses(decision: str | None = None, q: str | None = None, sample_id: 
         items.append({k: full.get(k) for k in ("id", "sample_id", "created_at", "filename", "source_url", "decision",
                                                 "score", "severity", "mode", "config_version", "label", "restricted_view")
                       if k in full})
-    return {"items": items, "counts": counts}
+    return {"items": items, "counts": counts, "total": total, "limit": limit, "offset": offset}
 
 
 @router.get("/{analysis_id}")
