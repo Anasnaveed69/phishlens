@@ -39,7 +39,7 @@ Write your name next to a role.
 - [x] Adversarial/misuse tests: XSS payloads in uploaded pages, CSV injection, oversized zip, brute force
 - [x] Fill in docs/test-plan.md results table (input, expected, actual, evidence, pass/fail)
 - [x] `scripts/package.py` that builds the submission zip (no `.env`, `data/`, `.venv`)
-- [ ] Demo rehearsal checklist + final QA
+- [x] Demo rehearsal checklist + final QA ([docs/demo-checklist.md](docs/demo-checklist.md), #6)
 
 ## Everyone
 - [ ] Read the whole codebase once — everyone must be able to explain the full system in the viva
