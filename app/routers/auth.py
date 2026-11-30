@@ -46,10 +46,12 @@ def login(body: LoginIn, request: Request, response: Response):
 
     response.set_cookie(
         COOKIE_NAME, token, httponly=True, samesite="strict", secure=settings.cookie_secure,
-        max_age=settings.session_ttl_minutes * 60, path="/",
+        # cookie lasts for the absolute cap; the server enforces the (sliding) idle timeout
+        max_age=settings.session_max_hours * 3600, path="/",
     )
     return {"username": user["username"], "role": user["role"], "csrf_token": csrf,
             "permissions": sorted(PERMISSIONS[user["role"]]), "session_ttl_minutes": settings.session_ttl_minutes,
+            "session_max_hours": settings.session_max_hours,
             "must_change_password": bool(user["must_change_password"])}
 
 

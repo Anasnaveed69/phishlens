@@ -109,6 +109,10 @@ Actions logged: `auth.login`, `auth.logout`, `auth.password_change`, `authz.deni
   back-off retries (which starved some writers for up to 8 s under load).
 * **Reads** (`db.read_conn()`) use a deferred transaction on the WAL snapshot and never take the write lock,
   so page views, history and the per-request session check do not wait behind uploads.
+* **Session lifetime.** Each request slides the session's idle deadline (30 min) forward, but never past
+  8 hours from sign-in. The slide is a small write done at most once a minute per session, so ordinary
+  reads stay on the read path. The cookie's Max-Age is the 8-hour cap; the server decides the rest.
+  There is no "remember me" on purpose: a stolen cookie is good for the idle window at most.
 * Measured with `scripts/load_test.py` (20 concurrent analysts, 30 s): see [qa-report.md](qa-report.md).
 * The lock and the rate limiter are per process: run a single worker (`uvicorn app.main:app`), which is the
   supported local deployment.

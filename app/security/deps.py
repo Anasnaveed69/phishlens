@@ -11,9 +11,9 @@ from dataclasses import dataclass
 from fastapi import Request
 
 from .. import audit
-from ..db import read_conn
+from ..db import get_conn, read_conn
 from ..errors import AUTH_REQUIRED, CSRF_FAILED, FORBIDDEN, PASSWORD_CHANGE_REQUIRED, err
-from .sessions import COOKIE_NAME, csrf_matches, load_session
+from .sessions import COOKIE_NAME, csrf_matches, load_session, needs_refresh, refresh_session
 
 # Least privilege: each role gets only what its job needs.
 PERMISSIONS: dict[str, set[str]] = {
@@ -55,6 +55,9 @@ def get_principal(request: Request) -> Principal:
         row = load_session(conn, token, purge=False)
     if row is None:
         raise err(AUTH_REQUIRED)
+    if needs_refresh(row):  # sliding idle timeout; a write at most once a minute per session
+        with get_conn() as conn:
+            refresh_session(conn, row["token_hash"], row["created_at"])
     principal = Principal(row["user_id"], row["username"], row["role"], row["csrf_token"],
                           bool(row["must_change_password"]))
 
