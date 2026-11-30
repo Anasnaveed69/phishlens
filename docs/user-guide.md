@@ -10,7 +10,8 @@
 
 ## Analyst
 1. **Analyze** → choose a saved `.html`/`.htm` page (max 2 MB). Optionally add the page's original URL
-   (only used for URL features — it is never visited) and a ground-truth label.
+   (only used for URL features — it is never visited; give it whenever you know it, because without it the model
+   leans towards *phishing*) and a ground-truth label.
 2. The result page shows the **decision**, risk score against the thresholds, the **rules that fired**
    with evidence, and the **model explanation** (red bars push towards phishing, green towards benign).
 3. Use **Feedback** to mark the decision correct / false positive / false negative.

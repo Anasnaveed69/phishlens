@@ -427,3 +427,12 @@ def test_history_pagination(page):
     assert page.locator("tbody tr").count() == min(50, total - 50)
     page.click("button:has-text('Newer')")
     page.wait_for_selector(f".pager:has-text('1–50 of {total}')")
+
+
+def test_admin_model_tab_renders_nested_metadata(page):
+    """Nested metadata (recommended_config, cross_validation) is shown as JSON, not "[object Object]"."""
+    login(page, "admin")
+    page.goto(page.base + "/#/admin/model")
+    page.wait_for_selector("dt:has-text('recommended_config')")
+    assert "[object Object]" not in page.inner_text("main")
+    assert "phishing_threshold" in page.inner_text("main")
