@@ -14,7 +14,7 @@ Write your name next to a role.
 ## A — Backend, data, authentication · owner: ______
 - [x] Password change endpoint
 - [x] Forced password change on first login (#2)
-- [ ] Session refresh / "remember me" decision (document it either way)
+- [x] Session refresh / "remember me" decision: 30-min sliding idle timeout, 8-h absolute cap, no remember-me (#4)
 - [x] Pagination totals for `/api/analyses` and `/api/samples` (#3)
 - [x] Data retention: admin purge of stored pages (audited, confirmed) + auto-purge setting
 - [x] Backup / restore instructions (data/, secrets/, models/) in the user guide

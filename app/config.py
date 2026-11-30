@@ -41,7 +41,10 @@ class Settings:
     model_path: Path = field(default_factory=lambda: Path(os.environ.get("PHISHLENS_MODEL", BASE_DIR / "models" / "model.joblib")))
 
     # --- size limits ---
+    # Idle timeout: a session expires after this many minutes WITHOUT a request (each request slides it)...
     session_ttl_minutes: int = field(default_factory=lambda: _int("PHISHLENS_SESSION_TTL_MIN", 30))
+    # ...but never lives longer than this from sign-in, however active it is (absolute cap).
+    session_max_hours: int = field(default_factory=lambda: _int("PHISHLENS_SESSION_MAX_HOURS", 8))
     max_upload_bytes: int = field(default_factory=lambda: _int("PHISHLENS_MAX_UPLOAD_BYTES", 2 * 1024 * 1024))
     max_import_bytes: int = field(default_factory=lambda: _int("PHISHLENS_MAX_IMPORT_BYTES", 20 * 1024 * 1024))
     max_import_files: int = field(default_factory=lambda: _int("PHISHLENS_MAX_IMPORT_FILES", 500))
