@@ -285,7 +285,9 @@ async function historyView(params) {
   const decision = params.get("decision") || "";
   const q = params.get("q") || "";
   const sample = params.get("sample") || "";
-  const qs = new URLSearchParams({ limit: "100" });
+  const PAGE = 50;
+  const offset = Math.max(0, parseInt(params.get("offset") || "0", 10) || 0);
+  const qs = new URLSearchParams({ limit: String(PAGE), offset: String(offset) });
   if (decision) qs.set("decision", decision);
   if (q) qs.set("q", q);
   if (sample) qs.set("sample_id", sample);
@@ -333,8 +335,15 @@ async function historyView(params) {
     h("td", {}, a.config_version ? `v${a.config_version}` : "—"),
     h("td", {}, a.label || "—"),
   ));
+  const total = data.total ?? data.items.length;
+  const goTo = (off) => { const p = new URLSearchParams(params); if (off) p.set("offset", off); else p.delete("offset"); location.hash = `#/history?${p}`; };
+  const pager = total > PAGE || offset > 0 ? h("nav", { class: "row pager", "aria-label": "Pages" },
+    h("button", { type: "button", disabled: offset === 0, onclick: () => goTo(Math.max(0, offset - PAGE)) }, "← Newer"),
+    h("span", { class: "muted", "aria-live": "polite" },
+      total ? `${offset + 1}–${Math.min(offset + data.items.length, total)} of ${total}` : `0 of ${total}`),
+    h("button", { type: "button", disabled: offset + PAGE >= total, onclick: () => goTo(offset + PAGE) }, "Older →")) : null;
   render(h("section", { class: "card" }, h("h2", {}, sample ? "Runs of one page" : "Analysis history"), stats, filters,
-    h("div", { class: "row" }, compareBtn),
+    h("div", { class: "row" }, compareBtn), pager,
     h("table", {}, h("thead", {}, h("tr", {}, [h("span", { class: "sr-only" }, "Select"), "When", "Page", "Decision", "Score", "Severity", "Config", "Label"].map((x) => h("th", { scope: "col" }, x)))),
       h("tbody", {}, rows.length ? rows : h("tr", {}, h("td", { colspan: 8, class: "muted" }, "No analyses yet."))))));
 }

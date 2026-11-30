@@ -15,7 +15,7 @@ Write your name next to a role.
 - [x] Password change endpoint
 - [x] Forced password change on first login (#2)
 - [ ] Session refresh / "remember me" decision (document it either way)
-- [ ] Pagination totals for `/api/analyses` and `/api/samples`
+- [x] Pagination totals for `/api/analyses` and `/api/samples` (#3)
 - [x] Data retention: admin purge of stored pages (audited, confirmed) + auto-purge setting
 - [x] Backup / restore instructions (data/, secrets/, models/) in the user guide
 

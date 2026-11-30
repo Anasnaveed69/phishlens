@@ -115,18 +115,20 @@ def list_samples(limit: int = 50, offset: int = 0, label: str | None = None,
                  principal: Principal = Depends(require("sample:read"))):
     limit = max(1, min(limit, 200))
     offset = max(0, offset)
-    sql = "SELECT * FROM samples"
+    clause = ""
     params: list = []
     if label in {"phishing", "benign"}:
-        sql += " WHERE label = ?"
+        clause = " WHERE label = ?"
         params.append(label)
     elif label == "unlabeled":
-        sql += " WHERE label IS NULL"
-    sql += " ORDER BY created_at DESC LIMIT ? OFFSET ?"
-    params += [limit, offset]
+        clause = " WHERE label IS NULL"
     with read_conn() as conn:
-        rows = conn.execute(sql, params).fetchall()
-    return {"items": [_public_sample(dict(r)) for r in rows]}
+        # clause is one of three fixed fragments; values are always bound
+        list_sql = "SELECT * FROM samples" + clause + " ORDER BY created_at DESC LIMIT ? OFFSET ?"  # noqa: S608  # nosec B608
+        count_sql = "SELECT COUNT(*) FROM samples" + clause  # noqa: S608  # nosec B608
+        rows = conn.execute(list_sql, params + [limit, offset]).fetchall()
+        total = conn.execute(count_sql, params).fetchone()[0]
+    return {"items": [_public_sample(dict(r)) for r in rows], "total": total, "limit": limit, "offset": offset}
 
 
 class LabelIn(BaseModel):
