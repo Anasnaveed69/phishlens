@@ -378,3 +378,29 @@ def test_mobile_layout_has_no_horizontal_scroll(page, route, ready):
     page.wait_for_selector(ready)
     overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
     assert overflow <= 1, f"page is {overflow}px wider than a phone screen"
+
+
+def test_first_login_forces_password_change(page):
+    """Issue #2: a user created by the admin lands on Account and can't go anywhere else until they change it."""
+    login(page, "admin")
+    page.goto(page.base + "/#/admin/users")
+    page.wait_for_selector("input[name=username]")
+    page.fill("input[name=username]", "firsttimer")
+    page.fill("input[name=password]", "Admin-chosen-pass-1")
+    page.select_option("select[name=role]", "analyst")
+    page.click("button:has-text('Add user')")
+    page.wait_for_selector("td:has-text('firsttimer')")
+    page.click("#logout")
+    page.wait_for_selector("#username")
+    page.fill("#username", "firsttimer")
+    page.fill("#password", "Admin-chosen-pass-1")
+    page.click("button[type=submit]")
+    page.wait_for_selector("[role=alert]:has-text('one-time password')")
+    page.goto(page.base + "/#/analyze")               # trying to go elsewhere keeps you on Account
+    page.wait_for_selector("#cp")
+    assert page.locator("#file").count() == 0
+    page.fill("#cp", "Admin-chosen-pass-1")
+    page.fill("#np", "Firsttimer-own-pass-2")
+    page.fill("#rp", "Firsttimer-own-pass-2")
+    page.click("button:has-text('Change password')")
+    page.wait_for_selector(".stats")                  # released to the dashboard

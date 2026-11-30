@@ -35,11 +35,12 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts/create_user.py --demo          # creates admin / analyst / viewer, prints passwords ONCE
+python scripts/create_user.py --demo          # creates admin / analyst / viewer with one-time passwords (shown ONCE)
 uvicorn app.main:app --reload
 ```
 
-Open <http://127.0.0.1:8000> (API docs at `/api/docs`). The trained model is in `models/` and its calibrated
+Open <http://127.0.0.1:8000> (API docs at `/api/docs`). At first sign-in each demo user is asked to choose
+their own password before anything else works. The trained model is in `models/` and its calibrated
 thresholds are applied automatically on first start. Run the tests with `pytest -q`.
 
 ## Demo (10–15 min)

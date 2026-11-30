@@ -12,7 +12,7 @@ from fastapi import Request
 
 from .. import audit
 from ..db import read_conn
-from ..errors import AUTH_REQUIRED, CSRF_FAILED, FORBIDDEN, err
+from ..errors import AUTH_REQUIRED, CSRF_FAILED, FORBIDDEN, PASSWORD_CHANGE_REQUIRED, err
 from .sessions import COOKIE_NAME, csrf_matches, load_session
 
 # Least privilege: each role gets only what its job needs.
@@ -36,6 +36,7 @@ class Principal:
     username: str
     role: str
     csrf_token: str
+    must_change_password: bool = False
 
     def can(self, permission: str) -> bool:
         """Check whether this principal's role grants the given permission."""
@@ -54,7 +55,8 @@ def get_principal(request: Request) -> Principal:
         row = load_session(conn, token, purge=False)
     if row is None:
         raise err(AUTH_REQUIRED)
-    principal = Principal(row["user_id"], row["username"], row["role"], row["csrf_token"])
+    principal = Principal(row["user_id"], row["username"], row["role"], row["csrf_token"],
+                          bool(row["must_change_password"]))
 
     if request.method in UNSAFE_METHODS and not csrf_matches(principal.csrf_token, request.headers.get("X-CSRF-Token")):
         audit.record_separately(
@@ -69,6 +71,10 @@ def require(permission: str):
     """Build a FastAPI dependency that enforces an RBAC permission and audits denials."""
     def _dep(request: Request) -> Principal:
         principal = get_principal(request)
+        if principal.must_change_password:
+            # Until the user replaces a password someone else chose, only the auth endpoints work
+            # (they use get_principal directly): /api/auth/me, /password, /logout.
+            raise err(PASSWORD_CHANGE_REQUIRED)
         if not principal.can(permission):
             # Generic denial to the client; specifics only in the audit log.
             audit.record_separately(

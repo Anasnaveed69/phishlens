@@ -49,7 +49,8 @@ def login(body: LoginIn, request: Request, response: Response):
         max_age=settings.session_ttl_minutes * 60, path="/",
     )
     return {"username": user["username"], "role": user["role"], "csrf_token": csrf,
-            "permissions": sorted(PERMISSIONS[user["role"]]), "session_ttl_minutes": settings.session_ttl_minutes}
+            "permissions": sorted(PERMISSIONS[user["role"]]), "session_ttl_minutes": settings.session_ttl_minutes,
+            "must_change_password": bool(user["must_change_password"])}
 
 
 @router.post("/logout")
@@ -64,7 +65,7 @@ def logout(request: Request, response: Response, principal: Principal = Depends(
 @router.get("/me")
 def me(principal: Principal = Depends(get_principal)):
     return {"username": principal.username, "role": principal.role, "csrf_token": principal.csrf_token,
-            "permissions": sorted(PERMISSIONS[principal.role])}
+            "permissions": sorted(PERMISSIONS[principal.role]), "must_change_password": principal.must_change_password}
 
 
 class PasswordChangeIn(BaseModel):
@@ -89,7 +90,8 @@ def change_password(body: PasswordChangeIn, request: Request, principal: Princip
                          role=principal.role, ip=ip, details={"reason": "wrong_current_password"})
             conn.commit()
             raise err(INVALID_CREDENTIALS, "Current password is incorrect.")
-        conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (hash_password(body.new_password), principal.user_id))
+        conn.execute("UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?",
+                     (hash_password(body.new_password), principal.user_id))
         # End every other session of this user; keep the current one.
         current = request.cookies.get(COOKIE_NAME) or ""
         conn.execute("DELETE FROM sessions WHERE user_id = ? AND token_hash != ?", (principal.user_id, _hash(current)))

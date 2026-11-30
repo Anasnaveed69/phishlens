@@ -80,6 +80,7 @@ function setSession(data) {
   state.user = { username: data.username, role: data.role };
   state.csrf = data.csrf_token;
   state.perms = new Set(data.permissions);
+  state.mustChange = !!data.must_change_password;
 }
 
 // Each navigation gets a token; an async view that finishes after the user has already moved on
@@ -440,6 +441,7 @@ function accountView() {
       try {
         await api("/api/auth/password", { method: "POST", json: { current_password: form.current_password.value, new_password: form.new_password.value } });
         form.reset(); toast("Password changed. Other sessions were signed out.");
+        if (state.mustChange) { state.mustChange = false; location.hash = "#/dashboard"; }
       } catch (ex) { err.textContent = ex.message; }
     },
   },
@@ -448,7 +450,10 @@ function accountView() {
     h("input", { id: "np", name: "new_password", type: "password", autocomplete: "new-password", required: true, minlength: 10 }),
     h("label", { for: "rp" }, "Repeat new password"), h("input", { id: "rp", name: "repeat", type: "password", autocomplete: "new-password", required: true }),
     err, h("div", { class: "row" }, h("button", { class: "primary", type: "submit" }, "Change password")));
-  render(h("section", { class: "card narrow" }, h("h2", {}, `Account · ${state.user.username}`), form));
+  const notice = state.mustChange
+    ? h("p", { class: "notice", role: "alert" }, "You signed in with a one-time password. Choose your own password to continue.")
+    : null;
+  render(h("section", { class: "card narrow" }, h("h2", {}, `Account · ${state.user.username}`), notice, form));
 }
 
 // ---------------------------------------------------------------- admin
@@ -606,6 +611,7 @@ async function route() {
   document.title = `${titles[section] || "Dashboard"} · PhishLens`;
   const params = new URLSearchParams(query || "");
   const parts = path.split("/").filter(Boolean);
+  if (state.mustChange) return accountView();  // one-time password: nothing else until it is replaced
   switch (parts[0]) {
     case "analyze": return can("sample:write") ? analyzeView() : historyView(params);
     case "result": return resultView(parts[1]);

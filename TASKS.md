@@ -13,7 +13,7 @@ Write your name next to a role.
 
 ## A — Backend, data, authentication · owner: ______
 - [x] Password change endpoint
-- [ ] Forced password change on first login
+- [x] Forced password change on first login (#2)
 - [ ] Session refresh / "remember me" decision (document it either way)
 - [ ] Pagination totals for `/api/analyses` and `/api/samples`
 - [x] Data retention: admin purge of stored pages (audited, confirmed) + auto-purge setting

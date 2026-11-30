@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     role          TEXT NOT NULL CHECK (role IN ('admin', 'analyst', 'viewer')),
     disabled      INTEGER NOT NULL DEFAULT 0,
+    must_change_password INTEGER NOT NULL DEFAULT 0,  -- set for passwords someone else chose (demo/admin)
     created_at    TEXT NOT NULL
 );
 
@@ -185,6 +186,9 @@ def init_db() -> None:
         cols = {r["name"] for r in conn.execute("PRAGMA table_info(samples)")}
         if "purged_at" not in cols:  # migrate databases created before the retention feature
             conn.execute("ALTER TABLE samples ADD COLUMN purged_at TEXT")
+        ucols = {r["name"] for r in conn.execute("PRAGMA table_info(users)")}
+        if "must_change_password" not in ucols:  # migrate databases created before issue #2
+            conn.execute("ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0")
         row = conn.execute("SELECT COUNT(*) AS n FROM config_versions").fetchone()
         if row["n"] == 0:
             cfg, reason = _initial_config()

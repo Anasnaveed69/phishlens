@@ -36,6 +36,7 @@ UNSUPPORTED_TYPE = (415, "UNSUPPORTED_TYPE", "Only .html / .htm files (or a .zip
 RATE_LIMITED = (429, "RATE_LIMITED", "Too many requests. Please wait and try again.")
 CONFLICT = (409, "CONFLICT", "The request conflicts with the current state.")
 INTERNAL_ERROR = (500, "INTERNAL_ERROR", "Something went wrong. The error has been logged.")
+PASSWORD_CHANGE_REQUIRED = (403, "PASSWORD_CHANGE_REQUIRED", "Please set a new password before continuing.")
 SAMPLE_PURGED = (410, "SAMPLE_PURGED", "The stored page was deleted by the retention policy; upload it again to re-analyse.")
 
 
