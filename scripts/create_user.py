@@ -19,13 +19,13 @@ from app.db import get_conn, init_db, new_id, now_iso  # noqa: E402
 from app.security.passwords import hash_password, password_problems  # noqa: E402
 
 
-def create(username: str, password: str, role: str) -> bool:
+def create(username: str, password: str, role: str, must_change: bool = False) -> bool:
     with get_conn() as conn:
         if conn.execute("SELECT 1 FROM users WHERE username = ?", (username,)).fetchone():
             print(f"user '{username}' already exists, skipping")
             return False
-        conn.execute("INSERT INTO users (id, username, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?)",
-                     (new_id(), username, hash_password(password), role, now_iso()))
+        conn.execute("""INSERT INTO users (id, username, password_hash, role, must_change_password, created_at)
+                        VALUES (?, ?, ?, ?, ?, ?)""", (new_id(), username, hash_password(password), role, int(must_change), now_iso()))
         audit.record(conn, action="user.create", actor="cli", role="system", target=username, details={"role": role})
     return True
 
@@ -39,10 +39,10 @@ def main() -> None:
     init_db()
 
     if args.demo:
-        print("Demo users (passwords shown ONCE — save them somewhere safe):")
+        print("Demo users (one-time passwords, shown ONCE — each user must set a new one at first sign-in):")
         for name in ("admin", "analyst", "viewer"):
             pw = secrets.token_urlsafe(9) + "7!"
-            if create(name, pw, name):
+            if create(name, pw, name, must_change=True):
                 print(f"  {name:8s} {pw}")
         return
 

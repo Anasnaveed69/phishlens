@@ -105,8 +105,9 @@ def create_user(body: UserIn, request: Request, principal: Principal = Depends(r
         if conn.execute("SELECT 1 FROM users WHERE username = ?", (body.username,)).fetchone():
             raise err(CONFLICT, "That username is taken.")
         uid = new_id()
-        conn.execute("INSERT INTO users (id, username, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?)",
-                     (uid, body.username, hash_password(body.password), body.role, now_iso()))
+        # The admin chose this password, so the user must replace it at first sign-in (issue #2).
+        conn.execute("""INSERT INTO users (id, username, password_hash, role, must_change_password, created_at)
+                        VALUES (?, ?, ?, ?, 1, ?)""", (uid, body.username, hash_password(body.password), body.role, now_iso()))
         audit.record(conn, action="user.create", actor=principal.username, role=principal.role, target=body.username,
                      ip=client_ip(request), details={"role": body.role})
     return {"id": uid, "username": body.username, "role": body.role}

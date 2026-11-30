@@ -40,7 +40,8 @@ def load_session(conn: sqlite3.Connection, token: str | None, purge: bool = True
     if not token or len(token) > 128:
         return None
     row = conn.execute(
-        """SELECT s.token_hash, s.csrf_token, s.expires_at, u.id AS user_id, u.username, u.role, u.disabled
+        """SELECT s.token_hash, s.csrf_token, s.expires_at, u.id AS user_id, u.username, u.role, u.disabled,
+                  u.must_change_password
            FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?""",
         (_hash(token),),
     ).fetchone()
