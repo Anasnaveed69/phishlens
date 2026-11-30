@@ -70,7 +70,7 @@ def main() -> None:
         "n_features_total": len(NUMERIC_FEATURES),
         "n_rules": len(RULES),
         "tests_passed": passed, "tests_total": total,
-        "ci_pythons": "3.11 and 3.12",
+        "ci_pythons": "3.11, 3.12 and 3.13",
         "threats": threats(), "n_threats": len(threats()),
         "fixture_pages": len(fixtures), "fixture_results": fixtures,
         "tfinal": [

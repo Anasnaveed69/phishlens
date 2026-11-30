@@ -13,7 +13,7 @@
 | Area | Before audit | After audit |
 |---|---|---|
 | Automated tests | 71 (unit, API, security) | **222**: 196 unit/API/security/fuzz + 26 browser end-to-end |
-| Line + branch coverage (`app`, `engine`) | 87% (admin 67%, samples 69%) | **92.6%**, enforced ≥ 90% in CI |
+| Line + branch coverage (`app`, `engine`) | 87% (admin 67%, samples 69%) | **93.3%** (re-measured 30 Nov), enforced ≥ 90% in CI |
 | Lint (ruff) / security scan (bandit) | 39 findings / 2 findings | **0 / 0** (one verified false positive annotated) |
 | Known-vulnerable dependencies (pip-audit) | 0 | 0 |
 | Accessibility (axe, WCAG 2 AA, 6 screens) | contrast, labels, headings failing | **0 serious/critical violations** |
@@ -127,7 +127,7 @@ random forest under Python's GIL); a variant computing outside the lock was meas
 pip install -r requirements.txt -r requirements-dev.txt
 python -m playwright install chromium
 ruff check . && bandit -q -r app engine && pip-audit -r requirements.txt
-pytest -q --cov=app --cov=engine --cov-branch          # 222 tests incl. browser E2E
+pytest -q --cov=app --cov=engine --cov-branch          # 248 tests incl. browser E2E
 # load test (separate terminal: PHISHLENS_ANALYZE_RATE=100000 uvicorn app.main:app)
 python scripts/load_test.py --password <analyst> --admin-password <admin> --workers 20 --seconds 30
 ```
