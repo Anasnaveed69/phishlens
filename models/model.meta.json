@@ -1,5 +1,5 @@
 {
-  "version": "rf-20261115123403",
+  "version": "rf-home-20261202182102",
   "algorithm": "RandomForest(300 trees, min_samples_leaf=2, class_weight=balanced) + path-decomposition explanations",
   "algorithm_id": "random_forest",
   "feature_version": "features-2.2",
@@ -58,41 +58,32 @@
     "wallet_seed_request",
     "claimed_brand_owned"
   ],
-  "trained_at": "2026-11-15T12:34:48+00:00",
-  "n_train": 1400,
+  "trained_at": "2026-12-02T18:21:02+00:00",
+  "n_train": 2178,
   "n_test": 600,
   "seed": 42,
-  "dataset": "PhreshPhish-2000 (2000 pages)",
+  "dataset": "PhreshPhish-2000 (2000 pages) train split + 778 benign home pages (Vulens homepages_sample, Tranco top sites)",
   "recommended_config": {
     "phishing_threshold": 0.54,
     "suspicious_threshold": 0.42,
     "ml_weight": 0.8,
     "disabled_rules": []
   },
-  "cross_validation": {
-    "logistic_regression": {
-      "oof_f1@0.5": 0.8996,
-      "oof_roc_auc": 0.9654
-    },
-    "random_forest": {
-      "oof_f1@0.5": 0.9328,
-      "oof_roc_auc": 0.9793
-    }
-  },
+  "rebuilt_from": "reports/home/features_home.csv (split == train) via scripts/home_features.py retrain",
+  "sha256": "6fe55cc10d73c72caa47d6e6e5a928d9643aff2d38ab270a6c2ba8f720ed46ae",
+  "previous_version": "rf-20261115123403",
   "test_metrics": {
-    "accuracy": 0.9117,
-    "precision": 0.9364,
-    "recall": 0.8833,
-    "f1": 0.9091,
-    "false_positive_rate": 0.06,
+    "accuracy": 0.9,
+    "precision": 0.9724,
+    "recall": 0.8233,
+    "f1": 0.8917,
+    "false_positive_rate": 0.0233,
     "confusion_matrix": {
-      "tn": 282,
-      "fp": 18,
-      "fn": 35,
-      "tp": 265
+      "tn": 293,
+      "fp": 7,
+      "fn": 53,
+      "tp": 247
     },
-    "roc_auc": 0.9743
-  },
-  "rebuilt_from": "reports/features.csv (verified against reports/test_predictions.csv)",
-  "sha256": "3b78b77e2c8fa0845f49cc6cb769cbfac59b5b3e7dcb8cc77f45ab6533c0b19a"
+    "roc_auc": 0.9714
+  }
 }

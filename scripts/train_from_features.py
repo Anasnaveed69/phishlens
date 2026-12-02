@@ -5,6 +5,9 @@ retrains the same algorithm with the same seed on the train rows, so the result 
 model; it then checks that its test-set probabilities match reports/test_predictions.csv.
 
 Usage:  python scripts/train_from_features.py --reports reports
+
+Note: this rebuilds the PhreshPhish-only model rf-20261115123403. The served model now also trains on
+benign home pages (issue #13); rebuild that one with `scripts/home_features.py retrain` (reports/home/README.md).
 """
 from __future__ import annotations
 

@@ -1,0 +1,121 @@
+{
+  "model_version": "rf-home-20261202182102",
+  "model_sha256": "6fe55cc10d73c72caa47d6e6e5a928d9643aff2d38ab270a6c2ba8f720ed46ae",
+  "config": {
+    "phishing_threshold": 0.54,
+    "suspicious_threshold": 0.42,
+    "ml_weight": 0.8,
+    "disabled_rules": []
+  },
+  "results": {
+    "test": {
+      "pages": 600,
+      "phishing": 300,
+      "benign": 300,
+      "flagged@suspicious": {
+        "accuracy": 0.9,
+        "precision": 0.9724,
+        "recall": 0.8233,
+        "f1": 0.8917,
+        "false_positive_rate": 0.0233,
+        "confusion_matrix": {
+          "tn": 293,
+          "fp": 7,
+          "fn": 53,
+          "tp": 247
+        }
+      },
+      "flagged@phishing": {
+        "accuracy": 0.8617,
+        "precision": 0.991,
+        "recall": 0.73,
+        "f1": 0.8407,
+        "false_positive_rate": 0.0067,
+        "confusion_matrix": {
+          "tn": 298,
+          "fp": 2,
+          "fn": 81,
+          "tp": 219
+        }
+      },
+      "decisions": {
+        "benign": 346,
+        "suspicious": 33,
+        "phishing": 221
+      },
+      "roc_auc": 0.9714
+    },
+    "home_holdout": {
+      "pages": 195,
+      "phishing": 0,
+      "benign": 195,
+      "flagged@suspicious": {
+        "accuracy": 0.9744,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0256,
+        "confusion_matrix": {
+          "tn": 190,
+          "fp": 5,
+          "fn": 0,
+          "tp": 0
+        }
+      },
+      "flagged@phishing": {
+        "accuracy": 0.9949,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0051,
+        "confusion_matrix": {
+          "tn": 194,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        }
+      },
+      "decisions": {
+        "benign": 190,
+        "suspicious": 4,
+        "phishing": 1
+      }
+    },
+    "home_extra": {
+      "pages": 294,
+      "phishing": 0,
+      "benign": 294,
+      "flagged@suspicious": {
+        "accuracy": 0.9592,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0408,
+        "confusion_matrix": {
+          "tn": 282,
+          "fp": 12,
+          "fn": 0,
+          "tp": 0
+        }
+      },
+      "flagged@phishing": {
+        "accuracy": 0.9694,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0306,
+        "confusion_matrix": {
+          "tn": 285,
+          "fp": 9,
+          "fn": 0,
+          "tp": 0
+        }
+      },
+      "decisions": {
+        "benign": 282,
+        "suspicious": 3,
+        "phishing": 9
+      }
+    }
+  }
+}

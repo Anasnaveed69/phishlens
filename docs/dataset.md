@@ -29,3 +29,6 @@ page_0002.html,benign,https://news.example.com/article
   (no URLs, no page content), enough to rebuild and audit the model.
 * `reports/errors.csv` — test-set errors with **defanged** URLs (`hxxp://example[.]com`).
 * The raw HTML stays out of git.
+* `reports/home/features_home.csv` — the training/validation rows plus 1,267 benign home-page rows used to
+  fix home-page false alarms (#13), with their split. The home-page rows come from the Vulens project
+  (github.com/MuhammadSaboorIslam/vulens-dataset); see [reports/home/README.md](../reports/home/README.md).

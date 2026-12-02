@@ -1,0 +1,16 @@
+{
+  "base_rows": 2000,
+  "base_train": 1400,
+  "base_test": 600,
+  "home_rows_used": 973,
+  "home_train": 778,
+  "home_holdout": 195,
+  "home_extra": 294,
+  "skipped": {
+    "not_benign": 0,
+    "duplicate": 33
+  },
+  "holdout_frac": 0.2,
+  "seed": 42,
+  "ruleset": "rules-2.1"
+}

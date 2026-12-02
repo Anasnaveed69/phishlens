@@ -24,6 +24,8 @@ looked at during development, scored by the frozen model and settings ([reports/
 | PhishLens — flag for review (suspicious + phishing) | 0.964 | 0.904 | **0.933** | 3.4% |
 | PhishLens — high-confidence phishing only | **0.998** | 0.814 | 0.896 | **0.2%** |
 
+**Home pages (#13):** the served model `rf-home-20261202182102` adds 778 benign home pages to training. On 195 held-out home pages the flag-for-review false-positive rate falls from 39.5% to **2.6%**, with thresholds unchanged; recall on the validation split drops from 0.883 to 0.823 ([reports/home/README.md](reports/home/README.md)). The holdout table above was measured with the previous model `rf-20261115123403`.
+
 Development split (600 pages, used during rule design, so an optimistic estimate): F1 0.909;
 rules alone F1 0.477. Mean decision latency 93.84 ms · 222/222 automated tests passing (incl. browser end-to-end).
 Model comparison, charts and the false-positive analysis: [reports/evaluation.md](reports/evaluation.md) · [docs/test-plan.md](docs/test-plan.md).
